@@ -1,0 +1,21 @@
+<header class="border-b border-slate-200 bg-white">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a routerLink="/" class="text-lg font-bold text-indigo-600">PropSpace</a>
+
+    <div class="flex items-center gap-4">
+      <a routerLink="/" class="text-sm text-slate-600 hover:text-indigo-600">Browse</a>
+
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/dashboard" class="text-sm text-slate-600 hover:text-indigo-600">My Listings</a>
+        <a routerLink="/properties/new" class="text-sm text-slate-600 hover:text-indigo-600">Add Listing</a>
+        <a routerLink="/profile" class="text-sm text-slate-600 hover:text-indigo-600">{{ auth.user()?.username }}</a>
+        <app-button variant="secondary" (clicked)="handleLogout()">Logout</app-button>
+      } @else {
+        <a routerLink="/login" class="text-sm text-slate-600 hover:text-indigo-600">Login</a>
+        <a routerLink="/register">
+          <app-button>Sign up</app-button>
+        </a>
+      }
+    </div>
+  </nav>
+</header>

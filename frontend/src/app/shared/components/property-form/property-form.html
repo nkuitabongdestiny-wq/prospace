@@ -1,0 +1,97 @@
+<form (ngSubmit)="handleSubmit()" class="mx-auto max-w-xl">
+  <app-input-field
+    label="Title"
+    name="title"
+    [value]="title"
+    (valueChange)="title = $event"
+    placeholder="Cozy 2-bedroom apartment in Bonapriso"
+    [error]="errors.title || ''"
+    [required]="true"
+  ></app-input-field>
+
+  <app-input-field
+    label="Description"
+    name="description"
+    inputAs="textarea"
+    [rows]="5"
+    [value]="description"
+    (valueChange)="description = $event"
+    placeholder="Describe the property, amenities, and surroundings..."
+    [error]="errors.description || ''"
+    [required]="true"
+  ></app-input-field>
+
+  <div class="grid grid-cols-2 gap-3">
+    <app-input-field
+      label="Price (USD)"
+      name="price"
+      type="number"
+      [value]="price"
+      (valueChange)="price = $event"
+      placeholder="50000"
+      [error]="errors.price || ''"
+      [required]="true"
+    ></app-input-field>
+
+    <div class="mb-4">
+      <label class="mb-1 block text-sm font-medium text-slate-700">
+        Property type <span class="text-rose-500">*</span>
+      </label>
+      <select
+        [(ngModel)]="propertyType"
+        name="propertyType"
+        class="w-full rounded-lg border px-3 py-2 text-sm text-slate-900 outline-none focus:ring-2"
+        [class.border-rose-400]="errors.propertyType"
+        [class.border-slate-300]="!errors.propertyType"
+        [class.focus:border-indigo-400]="!errors.propertyType"
+        [class.focus:ring-indigo-100]="!errors.propertyType"
+      >
+        <option value="">Select type</option>
+        @for (t of propertyTypes; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+      @if (errors.propertyType) {
+        <p class="mt-1 text-xs text-rose-500">{{ errors.propertyType }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3">
+    <app-input-field
+      label="City"
+      name="city"
+      [value]="city"
+      (valueChange)="city = $event"
+      placeholder="Douala"
+      [error]="errors.city || ''"
+      [required]="true"
+    ></app-input-field>
+
+    <app-input-field
+      label="Country"
+      name="country"
+      [value]="country"
+      (valueChange)="country = $event"
+      placeholder="Cameroon"
+      [error]="errors.country || ''"
+      [required]="true"
+    ></app-input-field>
+  </div>
+
+  <app-input-field
+    label="Image URLs (one per line)"
+    name="imageUrlsText"
+    inputAs="textarea"
+    [rows]="3"
+    [value]="imageUrlsText"
+    (valueChange)="imageUrlsText = $event"
+    placeholder="https://example.com/photo1.jpg"
+  ></app-input-field>
+
+  @if (submitError) {
+    <p class="mb-3 text-sm text-rose-500">{{ submitError }}</p>
+  }
+
+  <app-button type="submit" [loading]="submitting" [fullWidth]="true">{{ submitLabel }}</app-button>
+</form>

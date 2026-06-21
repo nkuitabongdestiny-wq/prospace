@@ -1,0 +1,11 @@
+<div class="flex flex-col items-center justify-center gap-3 rounded-xl border border-rose-200 bg-rose-50 py-12 px-6 text-center">
+  <p class="text-sm font-medium text-rose-700">{{ message }}</p>
+  @if (showRetry) {
+    <button
+      (click)="retry.emit()"
+      class="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
+    >
+      {{ retryLabel }}
+    </button>
+  }
+</div>

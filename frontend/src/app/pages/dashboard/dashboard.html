@@ -1,0 +1,58 @@
+<div class="mx-auto max-w-6xl px-4 py-8">
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">My Listings</h1>
+      <p class="text-sm text-slate-500">Manage the properties you've published.</p>
+    </div>
+    <app-button (clicked)="goToCreate()">+ Add listing</app-button>
+  </div>
+
+  @if (status === 'loading') {
+    <app-loading-state message="Loading your listings..."></app-loading-state>
+  }
+
+  @if (status === 'error') {
+    <app-error-state [message]="errorMsg" (retry)="loadMine()"></app-error-state>
+  }
+
+  @if (status === 'success' && properties.length === 0) {
+    <app-empty-state title="You haven't listed anything yet" message="Add your first property to get started.">
+      <app-button (clicked)="goToCreate()">+ Add listing</app-button>
+    </app-empty-state>
+  }
+
+  @if (status === 'success' && properties.length > 0) {
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (property of properties; track property._id) {
+        <app-property-card
+          [property]="property"
+          [showActions]="true"
+          (edit)="handleEdit($event)"
+          (delete)="handleDeleteRequest($event)"
+        ></app-property-card>
+      }
+    </div>
+  }
+
+  @if (confirmTarget) {
+    <div class="fixed inset-0 flex items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-sm rounded-xl bg-white p-5 shadow-lg">
+        <h3 class="mb-2 text-base font-semibold text-slate-900">Delete listing?</h3>
+        <p class="mb-4 text-sm text-slate-500">
+          "{{ confirmTarget.title }}" will be permanently removed. This cannot be undone.
+        </p>
+        <div class="flex gap-2">
+          <app-button variant="secondary" [fullWidth]="true" (clicked)="cancelDelete()">Cancel</app-button>
+          <app-button
+            variant="danger"
+            [fullWidth]="true"
+            [loading]="deletingId === confirmTarget._id"
+            (clicked)="confirmDelete()"
+          >
+            Delete
+          </app-button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

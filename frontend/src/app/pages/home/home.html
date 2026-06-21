@@ -1,0 +1,37 @@
+<div class="mx-auto max-w-6xl px-4 py-8">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-slate-900">Find your next place</h1>
+    <p class="text-sm text-slate-500">
+      Browse available rentals and properties for sale across the marketplace.
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-6 md:flex-row">
+    <app-filter-sidebar [initialFilters]="filters" (apply)="handleApplyFilters($event)"></app-filter-sidebar>
+
+    <div class="flex-1">
+      @if (status === 'loading') {
+        <app-loading-state message="Loading properties..."></app-loading-state>
+      }
+
+      @if (status === 'error') {
+        <app-error-state [message]="errorMsg" (retry)="retry()"></app-error-state>
+      }
+
+      @if (status === 'success' && properties.length === 0) {
+        <app-empty-state
+          title="No properties found"
+          message="Try adjusting your filters or check back later for new listings."
+        ></app-empty-state>
+      }
+
+      @if (status === 'success' && properties.length > 0) {
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (property of properties; track property._id) {
+            <app-property-card [property]="property"></app-property-card>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

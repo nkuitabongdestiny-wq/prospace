@@ -1,0 +1,56 @@
+<form (ngSubmit)="handleApply()" class="w-full rounded-xl border border-slate-200 bg-white p-4 md:w-64">
+  <h3 class="mb-3 text-sm font-semibold text-slate-700">Filter listings</h3>
+
+  <div class="mb-4">
+    <label class="mb-1 block text-sm font-medium text-slate-700">City</label>
+    <input
+      type="text"
+      [(ngModel)]="city"
+      name="city"
+      placeholder="e.g. Douala"
+      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+    />
+  </div>
+
+  <div class="grid grid-cols-2 gap-2">
+    <div class="mb-4">
+      <label class="mb-1 block text-sm font-medium text-slate-700">Min price</label>
+      <input
+        type="number"
+        [(ngModel)]="minPrice"
+        name="minPrice"
+        placeholder="0"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+      />
+    </div>
+    <div class="mb-4">
+      <label class="mb-1 block text-sm font-medium text-slate-700">Max price</label>
+      <input
+        type="number"
+        [(ngModel)]="maxPrice"
+        name="maxPrice"
+        placeholder="Any"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+      />
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <label class="mb-1 block text-sm font-medium text-slate-700">Property type</label>
+    <select
+      [(ngModel)]="propertyType"
+      name="propertyType"
+      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+    >
+      <option value="">Any type</option>
+      @for (t of propertyTypes; track t) {
+        <option [value]="t">{{ t }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="flex gap-2">
+    <app-button type="submit" [fullWidth]="true">Apply</app-button>
+    <app-button type="button" variant="secondary" [fullWidth]="true" (clicked)="handleClear()">Clear</app-button>
+  </div>
+</form>

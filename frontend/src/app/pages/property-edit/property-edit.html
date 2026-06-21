@@ -1,0 +1,29 @@
+@if (status === 'loading') {
+  <app-loading-state message="Loading listing..."></app-loading-state>
+}
+
+@if (status === 'error') {
+  <app-error-state [message]="errorMsg" (retry)="load()"></app-error-state>
+}
+
+@if (status === 'success' && property) {
+  @if (!isOwner) {
+    <app-error-state
+      message="You are not authorized to edit this listing."
+      [showRetry]="true"
+      retryLabel="Back to Dashboard"
+      (retry)="goToDashboard()"
+    ></app-error-state>
+  } @else {
+    <div class="mx-auto max-w-6xl px-4 py-8">
+      <h1 class="mb-1 text-2xl font-bold text-slate-900">Edit listing</h1>
+      <p class="mb-6 text-sm text-slate-500">Update the details of your property.</p>
+      <app-property-form
+        [initialValues]="property"
+        [onSubmitFn]="updateFn"
+        submitLabel="Save changes"
+        (saved)="handleSaved()"
+      ></app-property-form>
+    </div>
+  }
+}

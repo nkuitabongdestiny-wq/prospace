@@ -1,0 +1,37 @@
+<div class="mx-auto max-w-sm px-4 py-16">
+  <h1 class="mb-1 text-2xl font-bold text-slate-900">Welcome back</h1>
+  <p class="mb-6 text-sm text-slate-500">Log in to manage your listings.</p>
+
+  <form (ngSubmit)="handleSubmit()">
+    <app-input-field
+      label="Email"
+      name="email"
+      type="email"
+      [value]="email"
+      (valueChange)="email = $event"
+      placeholder="you@example.com"
+      [required]="true"
+    ></app-input-field>
+
+    <app-input-field
+      label="Password"
+      name="password"
+      type="password"
+      [value]="password"
+      (valueChange)="password = $event"
+      placeholder="••••••••"
+      [required]="true"
+    ></app-input-field>
+
+    @if (error) {
+      <p class="mb-3 text-sm text-rose-500">{{ error }}</p>
+    }
+
+    <app-button type="submit" [loading]="submitting" [fullWidth]="true">Log in</app-button>
+  </form>
+
+  <p class="mt-4 text-center text-sm text-slate-500">
+    Don't have an account?
+    <a routerLink="/register" class="font-medium text-indigo-600 hover:underline">Sign up</a>
+  </p>
+</div>
